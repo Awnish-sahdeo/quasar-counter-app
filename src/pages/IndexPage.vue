@@ -1,13 +1,19 @@
+<script setup>
+import { ref, watch } from 'vue'
+import CounterWidget from 'components/CounterWidget.vue'
+
+const count = ref(
+  Number(localStorage.getItem('count')) || 0
+)
+
+watch(count, (newValue) => {
+  localStorage.setItem('count', newValue)
+})
+</script>
+
+
 <template>
   <q-page class="flex flex-center">
-    <img
-      alt="Quasar logo"
-      src="~assets/quasar-logo-vertical.svg"
-      style="width: 200px; height: 200px"
-    />
+ <CounterWidget v-model="count" />
   </q-page>
 </template>
-
-<script setup>
-//
-</script>
